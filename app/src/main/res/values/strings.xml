@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FocusGuard</string>
+    <string name="accessibility_service_label">FocusGuard App Controller</string>
+    <string name="accessibility_service_description">Monitors foreground app switches locally on your device so FocusGuard can show your chosen usage timer before opening controlled apps and enforce your break countdown when time expires. No screen text, keystrokes, or personal data are collected or transmitted.</string>
+    <string name="notification_channel_monitor_name">FocusGuard Session Monitor</string>
+    <string name="notification_channel_monitor_desc">Displays active app timer countdowns and session-expired break alerts.</string>
+    <string name="notification_channel_alerts_name">FocusGuard Timeouts</string>
+    <string name="notification_channel_alerts_desc">Alerts when a controlled app session expires and a break begins.</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_apps">Apps</string>
+    <string name="nav_insights">History</string>
+    <string name="nav_settings">Settings</string>
+</resources>

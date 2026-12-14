@@ -1,0 +1,6 @@
+{
+  "name": "FocusGuard",
+  "description": "Smart App Usage Controller that reduces smartphone addiction with per-app custom timers, automatic timeouts, mandatory breaks, and PIN-protected emergency access.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

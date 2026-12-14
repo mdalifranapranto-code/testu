@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusGuard — Smart App Usage Controller</title>
+  <style>
+    :root {
+      --lavender: #7b61ff;
+      --lavender-soft: #ebe4ff;
+      --lavender-mist: #f5f1ff;
+      --pink: #ec4899;
+      --pink-soft: #ffe5f1;
+      --ink: #1f1836;
+      --ink-muted: #5a5175;
+      --glass-bg: rgba(255, 255, 255, 0.74);
+      --glass-border: rgba(255, 255, 255, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 14%, var(--lavender-soft) 0%, transparent 48%),
+        radial-gradient(circle at 88% 24%, var(--pink-soft) 0%, transparent 45%),
+        linear-gradient(160deg, #faf8ff 0%, var(--lavender-mist) 100%);
+      padding: 32px 20px 64px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 28px;
+      box-shadow: 0 18px 45px rgba(123, 97, 255, 0.10);
+    }
+
+    .hero {
+      padding: 40px 32px;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--lavender-soft);
+      color: var(--lavender);
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--ink-muted);
+      font-size: 1.05rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--lavender), var(--pink));
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(123, 97, 255, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink);
+      border: 1px solid rgba(123, 97, 255, 0.25);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      padding: 24px;
+      border-radius: 22px;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .card p {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    .steps {
+      padding: 28px 32px;
+    }
+
+    .steps h2 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .steps ol {
+      padding-left: 20px;
+      color: var(--ink-muted);
+    }
+
+    .steps li + li {
+      margin-top: 8px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="glass hero">
+      <span class="badge">Android 8.0+ (API 26) • Kotlin &amp; Jetpack Compose</span>
+      <h1>FocusGuard</h1>
+      <p class="subtitle">
+        Smart App Usage Controller designed to reduce smartphone addiction with intentional session timers,
+        automatic timeouts, mandatory breaks, and PIN-protected emergency access.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/mdalifranapranto-code/FocusGard/actions" target="_blank" rel="noopener noreferrer">
+          Download APK from GitHub Actions
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/mdalifranapranto-code/FocusGard" target="_blank" rel="noopener noreferrer">
+          View Source on GitHub
+        </a>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Core Features">
+      <article class="glass card">
+        <h2>Installed App Manager</h2>
+        <p>Detects installed apps with icons and daily usage stats. Toggle per-app controls ON/OFF while protecting essential system and emergency apps.</p>
+      </article>
+      <article class="glass card">
+        <h2>Custom Usage Timer</h2>
+        <p>Choose 5, 10, 15, 20, 30, 45, 60 minutes, or a custom duration before launching any controlled application.</p>
+      </article>
+      <article class="glass card">
+        <h2>Automatic Timeout &amp; Break</h2>
+        <p>Redirects to the Android Home Screen when your session ends and enforces a live mandatory break countdown (5 minutes default).</p>
+      </article>
+      <article class="glass card">
+        <h2>Emergency Admin PIN</h2>
+        <p>Create a salted PBKDF2-SHA256 Administrator PIN to unlock temporary 5-minute emergency access with full local audit history.</p>
+      </article>
+    </section>
+
+    <section class="glass steps">
+      <h2>Build &amp; Download APK</h2>
+      <ol>
+        <li>Open <strong>Actions → Build FocusGuard Android APK</strong> in the GitHub repository.</li>
+        <li>Select the latest successful workflow run on <code>main</code> (or trigger <em>Run workflow</em>).</li>
+        <li>Download <strong>FocusGuard-Android-APK</strong> from the <em>Artifacts</em> section to get <code>app-debug.apk</code>.</li>
+      </ol>
+    </section>
+
+    <footer>
+      FocusGuard — Built with Kotlin, Material 3, Room, DataStore, UsageStatsManager, and AccessibilityService.
+    </footer>
+  </main>
+</body>
+</html>
